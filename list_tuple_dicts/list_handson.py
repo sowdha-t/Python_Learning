@@ -38,5 +38,41 @@ print(f"Skipped count: {skipped_count}")
 
 '''
 Write a Python program to identify duplicate elements in the list without using set() or count().
+Additional requirements:
+1. Print each duplicate only once.
+2. Maintain the original order of appearance.
+
 '''
+numbers = [10, 20, 30, 10, 40, 20, 50, 30, 60]
+
+num_dict = {}
+duplicates = []
+for number in numbers:
+    if num_dict.get(number) is None:
+        num_dict[number] = 1
+    else:
+        num_dict[number] += 1
+        if num_dict[number] == 2:
+            duplicates.append(number)
+
+print(num_dict)
+print(duplicates)
+
+'''
+Can you identify duplicate elements in a list
+ using only one for loop and without maintaining a frequency dictionary?
+ '''
+numbers_list = [10, 20, 10, 30, 10, 20, 40]
+unique_list = []
+dupli = []
+for number in numbers_list:
+    if number not in unique_list:
+        unique_list.append(number)
+    elif number not in dupli: #for having unique duplicate list 
+        dupli.append(number)
+
+print(unique_list)
+print(dupli)
+
+
 
