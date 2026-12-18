@@ -109,6 +109,6 @@ class D(B, C):
         print("Class D")
         super().show()
 
-
+print(D.__mro__)
 obj = D()
 obj.show()
